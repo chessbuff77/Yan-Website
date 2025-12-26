@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yan Sharma - Research Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+            line-height: 1.6;
+            color: #1a1a1a;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 60px 40px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .tagline {
+            font-size: 1.3em;
+            color: #666;
+            margin-bottom: 20px;
+        }
+        
+        .contact-links {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+        
+        .contact-links a {
+            color: #667eea;
+            text-decoration: none;
+            padding: 10px 20px;
+            border: 2px solid #667eea;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .contact-links a:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .section {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+        
+        h2 {
+            font-size: 2em;
+            margin-bottom: 25px;
+            color: #667eea;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+        
+        h3 {
+            font-size: 1.5em;
+            margin: 25px 0 15px 0;
+            color: #764ba2;
+        }
+        
+        .research-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border-left: 5px solid #667eea;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .research-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+        
+        .research-visual {
+            margin: 20px 0;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .visual-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 15px;
+        }
+        
+        .visual-item {
+            text-align: center;
+        }
+        
+        .visual-item img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            border: 2px solid #e0e0e0;
+            transition: transform 0.3s ease;
+        }
+        
+        .visual-item img:hover {
+            transform: scale(1.05);
+            border-color: #667eea;
+        }
+        
+        .visual-caption {
+            margin-top: 10px;
+            font-size: 0.9em;
+            color: #666;
+            font-style: italic;
+        }
+        
+        .comparison-table {
+            width: 100%;
+            margin: 15px 0;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .comparison-table th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        .comparison-table td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .comparison-table tr:hover {
+            background: #f5f7fa;
+        }
+        
+        .metric-highlight {
+            background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #667eea;
+        }
+        
+        .research-title {
+            font-size: 1.4em;
+            color: #667eea;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        .research-meta {
+            color: #666;
+            font-size: 0.9em;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+        
+        .key-findings {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+        
+        .key-findings ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+        
+        .key-findings li {
+            margin-bottom: 8px;
+        }
+        
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .skill-category {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 20px;
+            border-radius: 15px;
+            border-top: 4px solid #667eea;
+        }
+        
+        .skill-category h4 {
+            color: #764ba2;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+        
+        .skill-category ul {
+            list-style: none;
+        }
+        
+        .skill-category li {
+            padding: 5px 0;
+            color: #555;
+        }
+        
+        .skill-category li:before {
+            content: "▸ ";
+            color: #667eea;
+            font-weight: bold;
+        }
+        
+        .achievements {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .achievement-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            transition: transform 0.3s ease;
+        }
+        
+        .achievement-card:hover {
+            transform: scale(1.05);
+        }
+        
+        .achievement-title {
+            font-size: 1.2em;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .achievement-desc {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+        
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 20px;
+        }
+        
+        .about-section {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 25px;
+            border-radius: 15px;
+        }
+        
+        .about-section h4 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: white;
+            font-size: 0.9em;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+            
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .section {
+                padding: 25px;
+            }
+            
+            header {
+                padding: 40px 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Yan Sharma</h1>
+            <p class="tagline">High School Researcher | Machine Learning Enthusiast | Climate Tech Advocate</p>
+            <p style="color: #666; margin-top: 10px;">Staten Island Technical High School | Class of 2026</p>
+            <div class="contact-links">
+                <a href="mailto:yan.sharma008@gmail.com">📧 Email</a>
+                <a href="tel:+17184314728">📱 Phone</a>
+                <a href="#research">🔬 Research</a>
+                <a href="#achievements">🏆 Achievements</a>
+            </div>
+        </header>
+
+        <div class="section" id="about">
+            <h2>About Me</h2>
+            <p style="font-size: 1.1em; line-height: 1.8; color: #444;">
+                I'm a high school senior passionate about using machine learning to address real-world challenges, 
+                particularly in climate science and disaster response. My research focuses on developing AI systems 
+                that can predict and mitigate the impacts of environmental change—from tracking wildlife migration 
+                patterns to mapping flood zones for emergency response.
+            </p>
+            
+            <div class="about-grid">
+                <div class="about-section">
+                    <h4>Academic Interests</h4>
+                    <p>Computer Science (Machine Learning, Deep Learning)<br>
+                    Environmental Science & Climate Policy<br>
+                    Ethics, Politics & Economics<br>
+                    Disaster Response Systems</p>
+                </div>
+                
+                <div class="about-section">
+                    <h4>Beyond Research</h4>
+                    <p>FTC Robotics Coach & Programmer<br>
+                    Civics Club President (Model Congress)<br>
+                    Model UN Vice President<br>
+                    Competitive Soccer Player (10+ years)</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="research">
+            <h2>Research Projects</h2>
+            
+            <div class="research-card">
+                <div class="research-title">Flood Zone Segmentation Using U-Net and Blended Loss Functions</div>
+                <div class="research-meta">December 2025 | Co-researchers: Oleg Ponyatyshyn, Vaibhav Dixit | Advisor: Dr. John Davis</div>
+                <p>
+                    Developed a U-Net convolutional neural network to automatically map flooded areas from satellite imagery, 
+                    addressing a critical need for rapid disaster assessment. The study evaluated how different combinations 
+                    of Dice and Focal loss functions affect segmentation accuracy on imbalanced data.
+                </p>
+                <div class="research-visual">
+                    <h4 style="color: #667eea; margin-bottom: 15px;">📊 Performance Comparison Across Loss Functions</h4>
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Loss Function</th>
+                                <th>Land IoU</th>
+                                <th>Water IoU</th>
+                                <th>Cloud IoU</th>
+                                <th>Land Accuracy</th>
+                                <th>Water Accuracy</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Pure Dice (Control)</strong></td>
+                                <td>0.87</td>
+                                <td>0.52</td>
+                                <td>0.68</td>
+                                <td>91.4%</td>
+                                <td>91.5%</td>
+                            </tr>
+                            <tr>
+                                <td><strong>0.5 Dice / 0.5 Focal</strong></td>
+                                <td>0.68</td>
+                                <td>0.23</td>
+                                <td>0.68</td>
+                                <td>65.9%</td>
+                                <td>97.1%</td>
+                            </tr>
+                            <tr style="background: #e8f4f8;">
+                                <td><strong>0.75 Dice / 0.25 Focal ⭐</strong></td>
+                                <td>0.914</td>
+                                <td>0.660</td>
+                                <td>0.747</td>
+                                <td>95.1%</td>
+                                <td>92.0%</td>
+                            </tr>
+                            <tr>
+                                <td><strong>0.9 Dice / 0.1 Focal</strong></td>
+                                <td>0.919</td>
+                                <td>0.680</td>
+                                <td>0.754</td>
+                                <td>95.9%</td>
+                                <td>91.4%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="visual-caption">⭐ indicates optimal configuration balancing accuracy and IoU across all classes</div>
+                </div>
+                
+                <div class="research-visual">
+                    <h4 style="color: #667eea; margin-bottom: 15px;">🔍 Visual Segmentation Comparison</h4>
+                    <div class="visual-grid">
+                        <div class="visual-item">
+                            <svg viewBox="0 0 200 200" style="max-width: 300px; margin: 0 auto;">
+                                <!-- Ground Truth -->
+                                <rect width="200" height="200" fill="#8B4513"/>
+                                <path d="M 20 120 Q 60 100, 100 120 T 180 120 L 180 200 L 20 200 Z" fill="#1E90FF"/>
+                                <circle cx="140" cy="50" r="30" fill="#E0E0E0" opacity="0.7"/>
+                                <text x="100" y="15" text-anchor="middle" font-size="12" fill="#333" font-weight="bold">Ground Truth</text>
+                            </svg>
+                            <div class="visual-caption">Actual flood extent</div>
+                        </div>
+                        
+                        <div class="visual-item">
+                            <svg viewBox="0 0 200 200" style="max-width: 300px; margin: 0 auto;">
+                                <!-- Pure Dice - Overestimates -->
+                                <rect width="200" height="200" fill="#8B4513"/>
+                                <path d="M 10 110 Q 60 90, 100 110 T 190 110 L 190 200 L 10 200 Z" fill="#1E90FF"/>
+                                <ellipse cx="100" cy="125" rx="70" ry="35" fill="#4169E1" opacity="0.4"/>
+                                <circle cx="140" cy="50" r="35" fill="#E0E0E0" opacity="0.7"/>
+                                <text x="100" y="15" text-anchor="middle" font-size="12" fill="#333" font-weight="bold">Pure Dice Loss</text>
+                            </svg>
+                            <div class="visual-caption">Overestimates water (rounded edges)</div>
+                        </div>
+                        
+                        <div class="visual-item">
+                            <svg viewBox="0 0 200 200" style="max-width: 300px; margin: 0 auto;">
+                                <!-- 0.75/0.25 - Best match -->
+                                <rect width="200" height="200" fill="#8B4513"/>
+                                <path d="M 22 122 Q 60 102, 100 122 T 178 122 L 178 200 L 22 200 Z" fill="#1E90FF"/>
+                                <circle cx="140" cy="50" r="31" fill="#E0E0E0" opacity="0.7"/>
+                                <text x="100" y="15" text-anchor="middle" font-size="12" fill="#333" font-weight="bold">0.75 Dice / 0.25 Focal ⭐</text>
+                            </svg>
+                            <div class="visual-caption">Clean boundaries, best match</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="key-findings">
+                    <strong>Key Findings:</strong>
+                    <ul>
+                        <li><strong>Optimal Configuration:</strong> 0.75 Dice / 0.25 Focal loss achieved the best balance, improving water IoU from 0.52 to 0.66 and cloud IoU from 0.68 to 0.75 compared to pure Dice loss</li>
+                        <li><strong>Practical Insight:</strong> Pure Dice loss achieved 91.5% water accuracy but only 0.52 IoU—revealing that high accuracy doesn't guarantee reliable flood mapping due to systematic overestimation</li>
+                        <li><strong>Implementation Gap:</strong> Identified that 92% accurate models still face deployment challenges when emergency managers need near-perfect reliability for life-or-death decisions</li>
+                        <li><strong>Technical Achievement:</strong> Demonstrated that modest focal weighting (25%) reduces false positives without destabilizing segmentation, while aggressive weighting (50%) degrades performance</li>
+                    </ul>
+                </div>
+                <p style="margin-top: 15px;"><strong>Tech Stack:</strong> Python, TensorFlow, Keras, U-Net CNN, Sentinel-1/2 satellite imagery</p>
+            </div>
+
+            <div class="research-card">
+                <div class="research-title">Assessing Climate Impact on Spectacled Eider Migration Using LSTM Models</div>
+                <div class="research-meta">October 2024 | Co-researcher: Noah Abbas | SERP Program</div>
+                <p>
+                    Analyzed how global warming affects the migration patterns of the endangered Spectacled Eider waterfowl 
+                    using machine learning. Built LSTM neural networks to predict migration latitude based on temperature data, 
+                    working with GPS tracking data spanning 1993-2012.
+                </p>
+                <div class="research-visual">
+                    <h4 style="color: #667eea; margin-bottom: 15px;">🦆 Migration Pattern Visualization</h4>
+                    <div class="visual-grid">
+                        <div class="visual-item">
+                            <svg viewBox="0 0 300 250" style="max-width: 400px; margin: 0 auto;">
+                                <!-- Map background -->
+                                <rect width="300" height="250" fill="#e3f2fd"/>
+                                
+                                <!-- Alaska -->
+                                <path d="M 30 100 L 80 80 L 100 100 L 90 130 L 60 140 Z" fill="#a5d6a7" stroke="#2e7d32" stroke-width="1.5"/>
+                                <text x="65" y="115" font-size="10" fill="#1b5e20" font-weight="bold">Alaska</text>
+                                
+                                <!-- Siberia -->
+                                <path d="M 200 60 L 270 50 L 280 80 L 260 110 L 210 100 Z" fill="#a5d6a7" stroke="#2e7d32" stroke-width="1.5"/>
+                                <text x="235" y="85" font-size="10" fill="#1b5e20" font-weight="bold">Siberia</text>
+                                
+                                <!-- Migration path -->
+                                <path d="M 70 120 Q 150 100, 230 85" fill="none" stroke="#1976d2" stroke-width="2" stroke-dasharray="5,5"/>
+                                <path d="M 230 85 L 223 82 L 226 89 Z" fill="#1976d2"/>
+                                
+                                <!-- Data points -->
+                                <circle cx="70" cy="120" r="4" fill="#d32f2f"/>
+                                <circle cx="110" cy="110" r="3" fill="#f57c00"/>
+                                <circle cx="150" cy="100" r="3" fill="#fbc02d"/>
+                                <circle cx="190" cy="95" r="3" fill="#7cb342"/>
+                                <circle cx="230" cy="85" r="4" fill="#1976d2"/>
+                                
+                                <!-- Temperature indicator -->
+                                <rect x="10" y="180" width="280" height="60" fill="white" stroke="#ccc" stroke-width="1" rx="5"/>
+                                <text x="20" y="200" font-size="11" fill="#333">Temperature Impact:</text>
+                                <text x="20" y="215" font-size="9" fill="#666">↑ +0.2°C per decade → Northward shift</text>
+                                <text x="20" y="228" font-size="9" fill="#666">Model error: ±2.6° latitude (~290 km)</text>
+                                
+                                <text x="150" y="20" text-anchor="middle" font-size="12" fill="#333" font-weight="bold">Spectacled Eider Migration (1993-2011)</text>
+                            </svg>
+                            <div class="visual-caption">GPS tracking shows seasonal migration between breeding (Alaska) and wintering grounds (Siberia)</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="metric-highlight">
+                    <strong>📉 LSTM Model Performance:</strong>
+                    <ul style="margin-top: 10px; margin-left: 20px;">
+                        <li>Mean Squared Error (MSE): 0.0504 (scaled)</li>
+                        <li>Root Mean Squared Error (RMSE): 0.2245 (22% of normalized range)</li>
+                        <li>Unscaled Prediction Error: ±2.6 degrees latitude (~290 km)</li>
+                        <li>Training Data: 79 months with gaps (1993-2012)</li>
+                    </ul>
+                </div>
+                
+                <div class="key-findings">
+                    <strong>Key Findings:</strong>
+                    <ul>
+                        <li><strong>Data Challenges:</strong> Department of Interior database had significant gaps in tracking data—a real-world constraint that taught me how imperfect datasets limit model performance</li>
+                        <li><strong>Model Performance:</strong> LSTM achieved 2.6-degree average error in latitude prediction, capturing general trends but revealing that temperature alone is insufficient for accurate migration forecasting</li>
+                        <li><strong>Polynomial Regression:</strong> Tested correlation between maximum latitude and global temperature, finding weak correlation (R² = 0.153) that highlighted the need for multi-factor analysis</li>
+                        <li><strong>Cross-Correlation Analysis:</strong> Found varying correlation strengths (0.34-0.97) across different time periods, suggesting temporal variability in climate-migration relationships</li>
+                    </ul>
+                </div>
+                <p style="margin-top: 15px;"><strong>Tech Stack:</strong> Python, TensorFlow, Keras, LSTM networks, Plotly, sklearn, time series analysis</p>
+                <p style="margin-top: 10px;"><strong>Conservation Impact:</strong> The 87% population decline of Spectacled Eiders makes understanding climate-driven migration patterns critical for species survival strategies</p>
+            </div>
+
+            <div class="research-card">
+                <div class="research-title">Effect of Urbanization on Wild Turkey Reproduction in Staten Island</div>
+                <div class="research-meta">June 2024 | Co-researcher: Oleg Ponyatyshyn | SERP Program</div>
+                <p>
+                    Field study examining how urban development affects wild turkey reproductive success by comparing nests 
+                    in two Staten Island locations with different urbanization levels. Monitored 20 nests over a 10-week period 
+                    to measure clutch size, hatch rate, and nest success rate.
+                </p>
+                <div class="research-visual">
+                    <h4 style="color: #667eea; margin-bottom: 15px;">🏙️ Study Site Comparison</h4>
+                    <div class="visual-grid">
+                        <div class="visual-item">
+                            <svg viewBox="0 0 200 200" style="max-width: 300px; margin: 0 auto;">
+                                <!-- Hospital Campus - Urban -->
+                                <rect width="200" height="200" fill="#e0e0e0"/>
+                                <rect x="20" y="20" width="40" height="60" fill="#757575"/>
+                                <rect x="70" y="40" width="35" height="50" fill="#757575"/>
+                                <rect x="115" y="30" width="45" height="65" fill="#757575"/>
+                                <rect x="170" y="45" width="25" height="45" fill="#757575"/>
+                                
+                                <!-- Small green patches -->
+                                <ellipse cx="40" cy="110" rx="15" ry="12" fill="#81c784"/>
+                                <ellipse cx="90" cy="130" rx="20" ry="15" fill="#81c784"/>
+                                <ellipse cx="145" cy="120" rx="18" ry="14" fill="#81c784"/>
+                                
+                                <!-- Nest markers -->
+                                <circle cx="40" cy="110" r="4" fill="#d32f2f" stroke="white" stroke-width="1"/>
+                                <circle cx="90" cy="130" r="4" fill="#d32f2f" stroke="white" stroke-width="1"/>
+                                <circle cx="145" cy="120" r="4" fill="#d32f2f" stroke="white" stroke-width="1"/>
+                                
+                                <!-- Roads -->
+                                <rect x="0" y="160" width="200" height="8" fill="#424242"/>
+                                <rect x="110" y="0" width="8" height="200" fill="#424242"/>
+                                
+                                <text x="100" y="190" text-anchor="middle" font-size="11" fill="#333" font-weight="bold">Hospital Campus (Urban)</text>
+                            </svg>
+                            <div class="visual-caption">11 nests | Heavy development | 10.56 avg eggs</div>
+                        </div>
+                        
+                        <div class="visual-item">
+                            <svg viewBox="0 0 200 200" style="max-width: 300px; margin: 0 auto;">
+                                <!-- Clove Lakes Park - More Natural -->
+                                <rect width="200" height="200" fill="#a5d6a7"/>
+                                
+                                <!-- Lakes -->
+                                <ellipse cx="70" cy="60" rx="35" ry="25" fill="#42a5f5"/>
+                                <ellipse cx="140" cy="100" rx="30" ry="22" fill="#42a5f5"/>
+                                
+                                <!-- Trees -->
+                                <circle cx="30" cy="40" r="12" fill="#2e7d32"/>
+                                <circle cx="160" cy="50" r="15" fill="#2e7d32"/>
+                                <circle cx="50" cy="150" r="13" fill="#2e7d32"/>
+                                <circle cx="170" cy="140" r="14" fill="#2e7d32"/>
+                                <circle cx="120" cy="160" r="11" fill="#2e7d32"/>
+                                
+                                <!-- Nest markers -->
+                                <circle cx="100" cy="40" r="4" fill="#d32f2f" stroke="white" stroke-width="1"/>
+                                <circle cx="50" cy="90" r="4" fill="#d32f2f" stroke="white" stroke-width="1"/>
+                                <circle cx="160" cy="120" r="4" fill="#d32f2f" stroke="white" stroke-width="1"/>
+                                
+                                <!-- Small path -->
+                                <path d="M 0 120 Q 100 115, 200 125" fill="none" stroke="#8d6e63" stroke-width="4"/>
+                                
+                                <text x="100" y="190" text-anchor="middle" font-size="11" fill="#333" font-weight="bold">Clove Lakes Park (Natural)</text>
+                            </svg>
+                            <div class="visual-caption">9 nests | Park setting | 8.29 avg eggs</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="research-visual">
+                    <h4 style="color: #667eea; margin-bottom: 15px;">📊 Reproductive Metrics Comparison</h4>
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Location</th>
+                                <th>Nests Monitored</th>
+                                <th>Clutch Size</th>
+                                <th>Hatch Rate</th>
+                                <th>Nest Success</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr style="background: #fff3e0;">
+                                <td><strong>Hospital Campus</strong></td>
+                                <td>11</td>
+                                <td>10.56 ± 2.35</td>
+                                <td>81%</td>
+                                <td>45.5%</td>
+                            </tr>
+                            <tr style="background: #e8f5e9;">
+                                <td><strong>Clove Lakes Park</strong></td>
+                                <td>9</td>
+                                <td>8.29 ± 1.6</td>
+                                <td>76%</td>
+                                <td>33.3%</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Combined Average</strong></td>
+                                <td>20</td>
+                                <td>9.56 ± 2.33</td>
+                                <td>79%</td>
+                                <td>40%</td>
+                            </tr>
+                            <tr style="background: #f3e5f5;">
+                                <td><strong>Urban Studies (Lit.)</strong></td>
+                                <td>-</td>
+                                <td>10.4</td>
+                                <td>86.5%</td>
+                                <td>36%</td>
+                            </tr>
+                            <tr style="background: #e1f5fe;">
+                                <td><strong>Wild Studies (Lit.)</strong></td>
+                                <td>-</td>
+                                <td>11.33</td>
+                                <td>89.5%</td>
+                                <td>30%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="visual-caption">No significant difference between Hospital and Park (p > 0.05), but both differ from wild environments</div>
+                </div>
+                
+                <div class="key-findings">
+                    <strong>Key Findings:</strong>
+                    <ul>
+                        <li><strong>Surprising Results:</strong> Nests in the highly urbanized hospital campus had larger clutch sizes (10.56 vs 8.29 eggs) and higher hatch rates (81% vs 76%) than park nests, contradicting initial hypothesis</li>
+                        <li><strong>Scale Matters:</strong> Immediate surroundings matter less than regional urbanization—both study sites were in suburban Staten Island, suggesting broader area characteristics override local differences</li>
+                        <li><strong>Comparison to Literature:</strong> Staten Island's average clutch size (9.56) significantly differed from wild environments (11.33) but not urban areas (10.4), confirming urban adaptation patterns</li>
+                        <li><strong>Methodology:</strong> Conducted systematic field observations twice weekly, assigned unique identifiers to nests, recorded GPS coordinates, and tracked predation events</li>
+                    </ul>
+                </div>
+                <p style="margin-top: 15px;"><strong>Research Skills:</strong> Field ecology, wildlife monitoring, statistical analysis (T-tests), longitudinal study design</p>
+                <p style="margin-top: 10px;"><strong>Conservation Implication:</strong> Cities planning wildlife management should conduct local research rather than applying findings from geographically distant urban areas</p>
+            </div>
+        </div>
+
+        <div class="section" id="skills">
+            <h2>Technical Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h4>Machine Learning</h4>
+                    <ul>
+                        <li>Deep Learning (CNNs, LSTMs)</li>
+                        <li>TensorFlow & Keras</li>
+                        <li>Computer Vision</li>
+                        <li>Time Series Analysis</li>
+                        <li>Loss Function Optimization</li>
+                    </ul>
+                </div>
+                
+                <div class="skill-category">
+                    <h4>Programming</h4>
+                    <ul>
+                        <li>Python (NumPy, Pandas, sklearn)</li>
+                        <li>Java (FTC Robotics)</li>
+                        <li>JavaScript (Express.js, Vue/Nuxt)</li>
+                        <li>SQL & Database Design</li>
+                        <li>Git & Version Control</li>
+                    </ul>
+                </div>
+                
+                <div class="skill-category">
+                    <h4>Data Science</h4>
+                    <ul>
+                        <li>Statistical Analysis</li>
+                        <li>Data Visualization (Plotly)</li>
+                        <li>Geospatial Analysis</li>
+                        <li>Remote Sensing Data</li>
+                        <li>Exploratory Data Analysis</li>
+                    </ul>
+                </div>
+                
+                <div class="skill-category">
+                    <h4>Tools & Platforms</h4>
+                    <ul>
+                        <li>Satellite Imagery (Sentinel-1/2)</li>
+                        <li>U-Net Architecture</li>
+                        <li>Cloud Computing</li>
+                        <li>CAD/Engineering Design</li>
+                        <li>Full Stack Development</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="achievements">
+            <h2>Honors & Achievements</h2>
+            <div class="achievements">
+                <div class="achievement-card">
+                    <div class="achievement-title">🏆 NYC Mayor's Cup Champions</div>
+                    <div class="achievement-desc">FTC Robotics - Led rookie team to city championship (11th grade)</div>
+                </div>
+                
+                <div class="achievement-card">
+                    <div class="achievement-title">🎓 National Merit Semifinalist</div>
+                    <div class="achievement-desc">Top 1% of test takers nationwide (11th grade)</div>
+                </div>
+                
+                <div class="achievement-card">
+                    <div class="achievement-title">💻 USACO Silver Division</div>
+                    <div class="achievement-desc">Competitive programming achievement (10th grade)</div>
+                </div>
+                
+                <div class="achievement-card">
+                    <div class="achievement-title">🌍 Best Delegate - FWWMUN</div>
+                    <div class="achievement-desc">UNEA Committee, NYC Model UN (11th grade)</div>
+                </div>
+                
+                <div class="achievement-card">
+                    <div class="achievement-title">🤖 Innovate Award</div>
+                    <div class="achievement-desc">FIRST Tech Challenge NYC Qualifier (11th grade)</div>
+                </div>
+                
+                <div class="achievement-card">
+                    <div class="achievement-title">📊 GPA: 97.44/100</div>
+                    <div class="achievement-desc">Unweighted | Staten Island Technical High School</div>
+                </div>
+                
+                <div class="achievement-card">
+                    <div class="achievement-title">📝 SAT: 1580/1600</div>
+                    <div class="achievement-desc">800 Reading/Writing, 780 Math</div>
+                </div>
+                
+                <div class="achievement-card">
+                    <div class="achievement-title">🔬 5 AP Exams with Score of 5</div>
+                    <div class="achievement-desc">Calc BC, English Lang, Chemistry, US History, World History</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Leadership & Activities</h2>
+            
+            <h3>🤖 FTC Robotics Coach & Code Lead (11th-12th)</h3>
+            <p>Lead programmer and on-field coach for Staten Island Tech Saturn robotics team. Built autonomous navigation 
+            and teleoperation code in Java. Led rookie team to winning Super Qualifiers and NYC Mayor's Cup championship. 
+            Learned that leadership isn't about micromanaging—it's about knowing when to give strategic guidance versus 
+            when to trust your team and just put a hand on their shoulder.</p>
+            
+            <h3>🎤 Civics Club President (10th-12th)</h3>
+            <p>Grew club from 6 to 25+ members. Taught Model Congress debate techniques and public speaking. Led delegations 
+            to Yale, Dalton, and NYC competitions. Learned a hard lesson about leadership when I publicly shut down a senior's 
+            joke during practice—realized I'd become the coach who made me feel small years ago. Now I pull people aside 
+            instead of calling them out.</p>
+            
+            <h3>🌐 Model UN Vice President (10th-12th)</h3>
+            <p>Trained 40+ peers in parliamentary procedure and resolution writing. Best Diplomat at FWWMUN 2025; 
+            spoke on human trafficking and fentanil crisis at NHSMUN. Model UN taught me that changing someone's mind 
+            requires entering conversations willing to change your own.</p>
+            
+            <h3>💻 Full Stack Developer (12th)</h3>
+            <p>Built prom table organization system and school store rewards platform using Express.js backend and Vue/Nuxt 
+            frontend. Handled database design, user authentication, and incorporated feedback from staff and peers. 
+            Learned that software design encodes human priorities—deciding who can edit what isn't neutral, it's a 
+            values statement.</p>
+            
+            <h3>🛠️ School IT Staff (10th-12th)</h3>
+            <p>Solved technical issues for ~80 faculty members, completing 70+ support tickets annually. Maintained school 
+            hardware/software infrastructure and trained new staff on technical troubleshooting. The best systems are 
+            invisible—people only notice when something breaks.</p>
+        </div>
+
+        <div class="section">
+            <h2>Future Goals</h2>
+            <p style="font-size: 1.1em; line-height: 1.8; color: #444;">
+                I'm pursuing a <strong>Master's degree in Engineering</strong> with a focus on developing AI systems for 
+                climate adaptation and disaster response. My research has shown me that technical solutions fail without 
+                understanding their societal context—a 92% accurate flood model is useless if emergency managers can't 
+                trust it with life-or-death decisions.
+            </p>
+            <p style="font-size: 1.1em; line-height: 1.8; color: #444; margin-top: 15px;">
+                I want to work at the intersection of <strong>machine learning, environmental science, and public policy</strong>, 
+                building systems that don't just work technically but serve communities equitably. All too often, governments 
+                have the tools to prevent disasters but lack the political will or understanding to implement them. I hope 
+                to bridge that gap—creating solutions and advocating for their deployment where they're needed most.
+            </p>
+        </div>
+
+        <footer>
+            <p>© 2025 Yan Sharma | Staten Island, NY</p>
+            <p style="margin-top: 10px; font-size: 0.85em; opacity: 0.8;">
+                Passionate about using technology to address climate change and protect vulnerable communities
+            </p>
+        </footer>
+    </div>
+</body>
+</html>
